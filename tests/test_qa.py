@@ -249,3 +249,12 @@ def test_context_labels_repealed_and_missing_sections():
     ctx = build_context(CODE)
     assert "[§12-1-105] Temporary permits (status: REPEALED - NOT CURRENT LAW)" in ctx
     assert "§12-1-109, which is NOT IN THE DATA" in ctx
+
+
+def test_source_line_comes_from_the_xml():
+    from statute.qa import source_line
+    assert source_line(parse_code()) == "Northfield code, Title 12 Chapter 1 (undated extract)"
+    dated = parse_code('<code state="X" effective_date="2026-01-01"><title num="3" name="T">'
+                       '<chapter num="2" name="C"><section num="3-2-1" heading="H">Text.</section>'
+                       '</chapter></title></code>')
+    assert source_line(dated) == "X code, Title 3 Chapter 2 (effective 2026-01-01)"

@@ -88,11 +88,18 @@ def defined_terms(code: Code) -> list[tuple[str, str]]:
             for term in re.findall(r'"([^"]+)"', s.text)]
 
 
+def source_line(code: Code) -> str:
+    """Describe the source from the XML, e.g. "Northfield code, Title 12 Chapter 1 (undated extract)"."""
+    parts = ", ".join(f"Title {t.num} Chapter {c.num}" for t in code.titles for c in t.chapters)
+    date = next((v for k, v in code.root_attributes.items() if "date" in k.lower()), "")
+    return f"{code.jurisdiction} code, {parts} " + (f"(effective {date})" if date else "(undated extract)")
+
+
 def build_context(code: Code, only: list[Section] | None = None) -> str:
     """Render sections as text for the prompt: all of them ("full" mode) or only the retrieved
     ones ("rag" mode)."""
     keep = {s.num for s in (only if only is not None else code.all_sections())}
-    lines = [f"Source: {code.jurisdiction} code (undated extract)."]
+    lines = [f"Source: {source_line(code)}."]
     terms = defined_terms(code)
     lines.append("Defined terms (every other term is undefined): "
                  + ("; ".join(f'"{t}" (§{n})' for t, n in terms) if terms else "none") + ".")

@@ -10,7 +10,7 @@ from pathlib import Path
 from .parser import DEFAULT_XML, parse_code
 from .llm import PROVIDERS, get_llm, model_name, provider_name
 from .evaluate import DEFAULT_CASES, compare_report, load_cases, report, run_eval
-from .qa import Answer, answer, context_for
+from .qa import Answer, answer, context_for, source_line
 
 MODE_LABEL = {"full": "Full context", "rag": "RAG (BM25 + cross-refs)"}
 from .validate import find_problems
@@ -97,7 +97,7 @@ def main(argv: list[str] | None = None) -> None:
                              indent=2)
         else:
             footer = (f"\n\nModel: {model_name(provider)} via {provider}. Mode: {args.mode}. "
-                      f"Source: {code.jurisdiction} code, Title 12 Chapter 1 (undated extract). "
+                      f"Source: {source_line(code)}. "
                       "Research aid, not legal advice.")
             blocks = [(f"[{MODE_LABEL[m]}]\n" if len(modes) > 1 else "") + format_answer(a)
                       for a, m in zip(answers, modes * len(questions))]
