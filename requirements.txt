@@ -1,0 +1,3 @@
+pytest>=8
+# Only needed for the paid Claude provider:
+# anthropic>=2.23

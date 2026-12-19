@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Source: "FDE take-home: statute assistant" brief, page 2 (fictional data).
+     Transcribed verbatim. The PDF wraps two <ref to="..."/> values across lines
+     ("12-1-\n104"); that wrap is a PDF rendering artefact and is NOT reproduced here.
+     Nothing else has been corrected: all data problems are kept on purpose. -->
+<code state="Northfield">
+ <title num="12" name="Business Licensing">
+  <chapter num="1" name="Food Vendors">
+   <section num="12-1-101" heading="Definitions">"Mobile food vendor" means a person who sells food from a vehicle or cart.</section>
+   <section num="12-1-102" heading="License required">A mobile food vendor shall obtain a license before operating. Fees are set in <ref to="12-1-104"/>.</section>
+   <section num="12-1-103" heading="Exemptions">A vendor who operates at special events on three or fewer days per calendar year is exempt from <ref to="12-1-102"/>.</section>
+   <section num="12-1-104" heading="Fees">The annual license fee is $150. Late renewal adds $40.</section>
+   <section num="12-1-105" heading="Temporary permits" status="repealed">A temporary permit costs $25.</section>
+   <section num="12-1-106" heading="Penalties">Operating without a required license is punishable by a fine of up to $500 per day. Appeals follow <ref to="12-1-109"/>.</section>
+  </chapter>
+ </title>
+</code>
